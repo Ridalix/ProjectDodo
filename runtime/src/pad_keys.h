@@ -35,7 +35,7 @@ public:
             }
             if (!k.held) k = {true, false, false, now_ms, game.frame};
             k.typed |= game.typing;
-            k.button = !key_types(i) || (!k.typed && (game.known || (now_ms - k.ms >= 120 && game.frame >= k.frame + 2)));
+            k.button = true;
         }
     }
 
