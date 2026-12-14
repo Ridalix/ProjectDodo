@@ -656,7 +656,7 @@ void set_keyboard(uint64_t modifiers, const uint8_t keys[32]) {
         if (g_typing.exchange(false)) log("hid: the game no longer types with the keyboard: its keys drive the pad");
     }
     g_kbd_mods = modifiers;
-    std::memcpy(g_kbd_keys, keys, 32);
+    std::memset(g_kbd_keys, 0, 32);
 }
 
 namespace {
@@ -670,6 +670,7 @@ void set_text_entry(bool open) {
 
 // A game stops reporting once its text entry has gone (its key handling no longer runs): open only while reported.
 bool keyboard_typing() {
+    return false;
     if (g_typing_known && g_typing && g_frame > g_entry_frame + 3) set_text_entry(false);
     return g_typing;
 }
